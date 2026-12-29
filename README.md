@@ -4,7 +4,7 @@ Ask a document a question and get the exact words that answer it, marked on the 
 
 ![RAG with Proof screenshot](docs/screenshot.png)
 
-**Live demo:** https://mohd-aflah.github.io/rag-with-proof/
+**Live demo:** https://rag.aflah.xyz/
 
 ## Features
 
@@ -17,7 +17,7 @@ Ask a document a question and get the exact words that answer it, marked on the 
 
 ## Run it
 
-The [live demo](https://mohd-aflah.github.io/rag-with-proof/) needs nothing installed. The first visit downloads about 130 MB of models, which the browser then keeps.
+The [live demo](https://rag.aflah.xyz/) needs nothing installed. The first visit downloads about 130 MB of models, which the browser then keeps.
 
 To run it yourself without written answers:
 
