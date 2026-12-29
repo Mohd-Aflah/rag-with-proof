@@ -59,8 +59,9 @@ export async function loadModels(lib, onProgress = () => {}) {
       const ids = Array.from(input.input_ids.data, Number);
       const quote = bestQuote(output.start_logits.data, output.end_logits.data, locate(readWords, ids, passage));
       free(input, output);
-      while (quote && /\s/.test(passage[quote.from])) quote.from++;
-      return quote;
+      if (!quote) return quote;
+      const from = passage.slice(quote.from).search(/\S/);
+      return { ...quote, from: quote.from + Math.max(from, 0) };
     },
   };
 }
