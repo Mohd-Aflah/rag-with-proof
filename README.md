@@ -1,0 +1,108 @@
+# RAG with Proof
+
+Ask a document a question and get the exact words that answer it, marked on the page they came from. When the evidence is weak, it says so instead of guessing. How often it is right is measured on a public test and shown on the page.
+
+![RAG with Proof screenshot](docs/screenshot.png)
+
+**Live demo:** https://mohd-aflah.github.io/rag-with-proof/
+
+## Features
+
+- Opens PDF and text files, which never leave your device
+- Searches by keyword and by meaning, merges both lists, then re-ranks them
+- Marks the exact quote in the document
+- Refuses when the evidence is weak, with a slider that shows what stricter or looser settings cost
+- Lists the passages it read and how each was found
+- Optional written answers from Claude, with citations checked against the document
+
+## Run it
+
+The [live demo](https://mohd-aflah.github.io/rag-with-proof/) needs nothing installed. The first visit downloads about 130 MB of models, which the browser then keeps.
+
+To run it yourself without written answers:
+
+```bash
+npx serve .
+```
+
+To add written answers from Claude, you need [Node.js 20 or newer](https://nodejs.org) and paid access to the Claude API:
+
+```bash
+npm install --omit=dev
+ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+npm start
+```
+
+Then open http://localhost:3000.
+
+### Results
+
+Measured on 600 questions from the SQuAD 2.0 development set. Half have no answer in the text. Every question had to search all 1,204 passages, not only the right article.
+
+| Measure | Result | Likely range (95%) |
+|---|---|---|
+| Right, when it chose to answer | 83% (177 of 214) | 77% to 87% |
+| Answered correctly, when an answer existed | 59% (177 of 300) | 53% to 64% |
+| Refused, when no answer existed | 91% (272 of 300) | 87% to 93% |
+
+An answer counts as right when at least half its words match an accepted answer (word F1 of 0.5 or more). 54% of the answerable questions got an exact match.
+
+| Finding the right passage | First | In first 5 |
+|---|---|---|
+| Keywords only | 77% | 93% |
+| Meaning only | 56% | 82% |
+| Both merged | 72% | 94% |
+| Merged, then re-ranked | **85%** | **97%** |
+
+The strictness and the number of passages allowed to answer were chosen on 300 other questions, from different articles.
+
+## Test it
+
+```bash
+npm install --omit=dev
+npm test
+```
+
+The tests need no API key. They run the real server and SDK against a stand-in for the model service, so they do not measure how good Claude's answers are.
+
+To repeat the accuracy measurement, save [dev-v2.0.json](https://rajpurkar.github.io/SQuAD-explorer/) in a `data` folder, then run `npm install` and `npm run measure`. It takes about 15 minutes on a laptop.
+
+## How it works
+
+1. **Split.** Pages are cut between sentences into overlapping passages of about 60 words.
+2. **Search.** BM25 finds matching words and a small embedding model finds similar meaning. The two lists are merged by rank.
+3. **Re-rank.** A cross-encoder reads the question beside each of the 20 best passages.
+4. **Quote.** A reading model picks the exact words, and scores them against "there is no answer here". That margin is the evidence score.
+5. **Decide.** Below the threshold, it refuses.
+
+The search, merging, scoring and refusal code is written from scratch in `src/rag.js`.
+
+More detail is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
+
+## Limits
+
+- It misses 4 in 10 answerable questions at the default setting. It is tuned to refuse rather than guess
+- The answer is always a quote, so it cannot add up figures, compare pages or answer yes or no
+- It can misread a rule. Asked who approves purchases over ₹2,00,000 in the sample, it quotes the department heads, who approve up to that amount. The right answer is the finance director
+- The reading model was trained on SQuAD questions from other articles, so your own documents may score lower than this test
+- English only. PDFs up to 25 MB and 150 pages, and scans need text recognition first
+- Written answers from Claude have not been measured, or tried with a real API key. They send the question and five passages to Anthropic's API
+- The default Claude model, Claude Opus 5.6, needs 30-day data retention on the API account
+- The local server is for one person on one computer. It has no login
+
+## Credits
+
+- Embeddings: [all-MiniLM-L6-v2](https://huggingface.co/Xenova/all-MiniLM-L6-v2), Apache 2.0
+- Re-ranker: [ms-marco-MiniLM-L-6-v2](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2), Apache 2.0
+- Reader: [tinyroberta-squad2](https://huggingface.co/deepset/tinyroberta-squad2) by deepset, CC BY 4.0
+- Test data: [SQuAD 2.0](https://rajpurkar.github.io/SQuAD-explorer/), Rajpurkar et al. 2018, CC BY-SA 4.0. Only scores are stored here, not its text
+- [Transformers.js](https://github.com/huggingface/transformers.js) and [PDF.js](https://github.com/mozilla/pdf.js), Apache 2.0, and the [Anthropic SDK](https://github.com/anthropics/anthropic-sdk-typescript), MIT
+- The sample handbook and its company are invented
+
+## Support
+
+Questions or bugs: [support@aflah.xyz](mailto:support@aflah.xyz)
+
+## Licence and copyright
+
+Copyright © 2026 Mohammed Aflah ([aflah.xyz](https://aflah.xyz)). Released under the [MIT Licence](LICENSE). Third-party parts keep their own licences.

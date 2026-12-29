@@ -1,0 +1,18 @@
+// An invented staff handbook to try the page with. Copyright (c) 2026 Mohammed Aflah. MIT Licence.
+export const SAMPLE = {
+  name: 'Staff handbook of Karuna Logistics (an invented company)',
+  questions: [
+    'How many days of annual leave do I get?',
+    'What is the hotel limit in Mumbai?',
+    'Who is the finance director?',
+    'How soon must a lost device be reported?',
+    'What is the dress code?',
+  ],
+  pages: [
+    `Working hours and leave. The normal working week is 40 hours, Monday to Friday. Staff may start at any time between 7:30 am and 10 am, as long as they are available from 10 am to 4 pm. Each full-time employee receives 24 days of annual leave a year, in addition to public holidays. Up to 6 unused days can be carried into the next year and must be used by 31 March. Leave of more than five days in a row must be requested three weeks ahead. Sick leave is 12 days a year on full pay. A doctor's note is needed from the third day of an absence. New parents receive 26 weeks of paid leave if they gave birth, and 4 weeks if their partner did. Warehouse staff on night shifts are paid 1.5 times the normal rate for work between 10 pm and 6 am.`,
+    `Travel and expenses. Book trips through the travel desk at least ten days before departure. Economy class is used for all flights shorter than six hours. Hotels are paid up to ₹7,500 a night in Mumbai, Delhi and Bengaluru, and up to ₹4,500 a night elsewhere in India. The daily meal allowance is ₹1,200 and needs no receipts. Other costs above ₹500 need a receipt. Submit claims within 30 days of returning. Approved claims are paid with the next salary. Mileage in a private car is repaid at ₹12 per kilometre. Alcohol, fines and personal entertainment are never repaid.`,
+    `Buying goods and services. Team leads can approve purchases of up to ₹50,000. Department heads can approve up to ₹2,00,000. Anything higher is approved by the finance director, Leela Menon. Purchases above ₹1,00,000 need three written quotes. If only one supplier exists, record the reason in the purchase system. New suppliers are checked by the compliance team before the first order, which usually takes five working days. Suppliers are paid 45 days after the invoice date, or 15 days for registered small businesses. Employees must not accept gifts worth more than ₹2,000 from a supplier, and must record every gift in the gift register.`,
+    `Data and devices. Use the company password manager and turn on two-step sign-in for every work account. Report a lost or stolen device to the security desk within one hour, on extension 4400, at any time of day. The security desk will then lock and erase the device. Customer addresses and phone numbers must not be copied to personal devices or pasted into public AI tools. The approved AI assistant is available on the intranet and does not keep what is typed into it. Shipment records are kept for seven years and then deleted. Camera recordings from the warehouses are kept for 30 days. A suspected data leak must be reported to the privacy officer, Arjun Nair, on the same day.`,
+    `Pay, reviews and leaving. Salaries are paid on the last working day of the month. Reviews take place in April and October, and pay changes take effect from 1 May. The yearly bonus depends on two measures: on-time deliveries count for 60 percent and customer ratings for 40 percent. The company adds 12 percent of basic pay to the provident fund. The notice period is one month in the first year and two months after that. Equipment must be returned on the last day. Final pay is settled within 45 days. Former employees can be hired again after six months.`,
+  ],
+};

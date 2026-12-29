@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RAG with Proof</title>
+    <meta name="description" content="Ask a document a question. Get the exact quote that answers it, or a refusal when the evidence is weak." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%23ffe14d' d='M1 5h14v6H1z'/></svg>" />
+    <link rel="stylesheet" href="src/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>RAG with Proof</h1>
+      <p>Ask a document a question. You get the exact words that answer it, or a refusal when the evidence is weak.</p>
+    </header>
+    <main>
+      <div class="desk">
+        <section class="side" aria-label="Questions">
+          <form id="form">
+            <label for="question">Your question</label>
+            <div class="row">
+              <input id="question" maxlength="300" autocomplete="off" />
+              <button id="ask" disabled>Ask</button>
+            </div>
+          </form>
+          <div id="examples"></div>
+          <p id="status" role="status"></p>
+          <div id="answer" aria-live="polite"></div>
+          <div id="found" hidden>
+            <h2>Passages it read</h2>
+            <ol id="evidence"></ol>
+          </div>
+        </section>
+        <section class="paper" aria-label="Document">
+          <div class="bar">
+            <h2 id="name"></h2>
+            <div class="row">
+              <label class="pick">Open a PDF or text file<input id="file" type="file" accept=".pdf,.txt,.md" /></label>
+              <button id="sample" type="button">Use the sample</button>
+            </div>
+          </div>
+          <div id="pages" tabindex="0" aria-label="Document text"></div>
+          <p class="note" id="privacy">Your document stays on this device.</p>
+        </section>
+      </div>
+      <section class="proof">
+        <h2>How often is it right?</h2>
+        <p>
+          Measured on 600 questions from SQuAD 2.0, a public test. Half have no answer in the text. For every question it
+          had to search all 1,204 passages. Your own documents may score lower.
+        </p>
+        <label for="strict">Evidence needed before it answers: <b id="needed"></b></label>
+        <div class="row">
+          <span>Answers more</span>
+          <input id="strict" type="range" min="-15" max="15" step="0.25" />
+          <span>Refuses more</span>
+          <button id="reset" type="button">Reset</button>
+        </div>
+        <div class="tables">
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr><th scope="col">Answers</th><th scope="col">Share</th><th scope="col">Count</th><th scope="col">Likely range</th></tr>
+              </thead>
+              <tbody id="measures"></tbody>
+            </table>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr><th scope="col">Finding the right passage</th><th scope="col">First</th><th scope="col">In first 5</th></tr>
+              </thead>
+              <tbody id="search"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>© 2026 Mohammed Aflah, <a href="mailto:support@aflah.xyz">support@aflah.xyz</a></p>
+      <a href="https://github.com/Mohd-Aflah/rag-with-proof">Code and method</a>
+    </footer>
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
