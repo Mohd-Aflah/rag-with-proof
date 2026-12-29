@@ -4,7 +4,7 @@
 /** Splits a page into passages of whole sentences, each overlapping the last by one sentence. */
 export function splitPage(text, page, { target = 60 } = {}) {
   const clean = text.replace(/\s+/g, ' ').trim();
-  const sentences = clean.match(/.+?[.!?]+(?=\s|$)\s*|.+$/g) ?? [];
+  const sentences = clean.match(/(?:.+?[.!?]+(?=\s|$)\s*)|(?:.+$)/g) ?? [];
   const passages = [];
   let current = [];
   let words = 0;
