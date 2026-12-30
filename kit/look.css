@@ -1,0 +1,23 @@
+/* The look of this site alone: its layout, typeface, colours and shapes. It is laid over the shared rules. Copyright (c) 2026 Mohammed Aflah. */
+@font-face { font-family: "Literata"; src: url("literata-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+:root { --page: oklch(0.98 0.006 250); --surface: oklch(1 0.004 250); --sunken: oklch(0.945 0.008 250); --ink: oklch(0.22 0.009 250); --soft: oklch(0.45 0.009 250); --line: oklch(0.88 0.009 250); --strong-line: oklch(0.58 0.006 250); --brand: oklch(0.4 0.12 255); --brand-ink: #fff; --brand-wash: oklch(0.92 0.048 255); --bar-soft: oklch(0.77 0.054 255); --nav: oklch(1 0.004 250); --nav-ink: oklch(0.22 0.009 250); --nav-soft: oklch(0.45 0.009 250); --nav-line: oklch(0.88 0.009 250); --nav-mark: oklch(0.4 0.12 255); --nav-wash: oklch(0.92 0.048 255); --nav-hover: oklch(0.945 0.008 250); --nav-on: oklch(0.22 0.009 250); --nav-mark-ink: #fff;
+  --sans: "Literata", Georgia, serif; --head: "Literata", Georgia, serif; --r: 3px; --edge: clamp(1rem, 3vw, 2.75rem); }
+:root[data-theme="dark"] { --page: oklch(0.21 0.012 250); --surface: oklch(0.255 0.012 250); --sunken: oklch(0.31 0.017 250); --ink: oklch(0.955 0.018 250); --soft: oklch(0.79 0.018 250); --line: oklch(0.375 0.018 250); --strong-line: oklch(0.62 0.012 250); --brand: oklch(0.84 0.075 245); --brand-ink: oklch(0.18 0.04 245); --brand-wash: oklch(0.35 0.041 245); --bar-soft: oklch(0.53 0.034 245); --nav: oklch(0.255 0.012 250); --nav-ink: oklch(0.955 0.018 250); --nav-soft: oklch(0.79 0.018 250); --nav-line: oklch(0.375 0.018 250); --nav-mark: oklch(0.84 0.075 245); --nav-wash: oklch(0.35 0.041 245); --nav-hover: oklch(0.31 0.017 250); --nav-on: oklch(0.955 0.018 250); --nav-mark-ink: oklch(0.18 0.04 245); }
+body { font-size: 1rem; }
+h1, h2, h3, .brand { font-family: var(--head); }
+h1 { font-size: 1.7600000000000002rem; font-weight: 560; letter-spacing: -0.02em; line-height: 1.12; } h2 { font-weight: 560; }
+main { max-width: 92rem; }
+.panel { border-radius: 3px; } main button:not(.plain), .btn { border-radius: var(--r); }
+main input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), main select, main textarea, .note, .prose pre { border-radius: 3px; }
+.panel { background: none; border: 0; border-top: 2px solid var(--ink); border-radius: 0; padding: 1rem 0 0.5rem; } .panel .panel { border-top-width: 1px; }
+.topbar { background: var(--nav); border-color: var(--nav-line); } .topbar .brand, .side .brand { color: var(--nav-ink); } .topbar .btn { background: none; color: var(--nav-ink); border-color: var(--nav-line); }
+.side { background: var(--nav); } .side nav a { color: var(--nav-ink); border-radius: 3px; } .side nav a:hover { background: var(--nav-hover); } .side nav p, .side footer { color: var(--nav-soft); } .side nav a:is(.active, [aria-current]) { background: var(--nav-wash); } .side nav a:is(.active, [aria-current]) svg { color: var(--nav-mark); }
+.side nav a { border-radius: 0; } .side nav a:is(.active, [aria-current]) { background: none; color: var(--nav-on); text-decoration: underline; text-decoration-color: var(--nav-mark); text-decoration-thickness: 3px; text-underline-offset: 0.45em; }
+.side nav svg { display: none; }
+
+@media (min-width: 821px) {
+  h1 { font-size: 2.2rem; }
+  .frame { grid-template-columns: minmax(0, 1fr) 15.5rem; } .side { order: 2; background: var(--nav); border-right: 0; border-left: 1px solid var(--nav-line); } .side footer button { background: none; color: var(--nav-ink); border-color: var(--nav-line); } .side footer button:hover { background: var(--nav-hover); } main { justify-self: center; width: 100%; }
+}
+@media (max-width: 820px) { .side { order: 0; } .side footer button { background: none; color: var(--nav-ink); border: 1px solid var(--nav-line); } .side footer a { color: inherit; }  }
+@media print { .side nav, .side > .brand, .side footer { display: none !important; } .frame::before { display: none; } }

@@ -92,7 +92,7 @@ test('bad requests and other websites are turned away', async () => {
 
 test('the documentation and its font are served', async () => {
   assert.match(await (await fetch(base + '/documentation/limits/')).text(), /<h1>Privacy and limits<\/h1>/);
-  const font = await fetch(base + '/kit/public-sans.woff2');
+  const font = await fetch(base + '/kit/literata-latin-wght-normal.woff2');
   assert.equal(font.headers.get('content-type'), 'font/woff2');
   assert.equal(new TextDecoder().decode((await font.arrayBuffer()).slice(0, 4)), 'wOF2');
 });
