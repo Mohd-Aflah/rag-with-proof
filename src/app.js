@@ -16,6 +16,22 @@ const results = await (await fetch('eval/results.json')).json();
 const rows = results.rows.map(([a, margin, exact, overlap]) => ({ answerable: a === 1, margin, exact, overlap }));
 const canWrite = document.documentElement.dataset.writer === 'on';
 
+/** Who writes full answers on this computer: a free local model or Claude. */
+let ai = { kind: 'none' };
+async function meet() {
+  try {
+    ai = await (await fetch('api/ai')).json();
+  } catch {
+    ai = { kind: 'none', problem: 'The app is not responding. Check that it is still running.' };
+  }
+  $('privacy').textContent =
+    ai.kind === 'local'
+      ? `Your document stays on this device. A free model on this computer (${ai.model}) writes the full answers. Small models make more mistakes.${ai.problem ? ` ${ai.problem}` : ''}`
+      : ai.kind === 'claude' && !ai.problem
+        ? 'Your document stays on this device, unless you ask Claude for a full answer. That sends the question and five passages to Anthropic, which is paid.'
+        : `Your document stays on this device. ${ai.problem}`;
+}
+
 let pages = [];
 let evidence = [];
 let asked = '';
@@ -131,7 +147,7 @@ function showAnswer() {
   $('answer').replaceChildren(heading, make('p', { textContent: detail }), scale(best?.margin));
   if (canWrite)
     $('answer').append(
-      make('button', { type: 'button', textContent: 'Write a full answer with Claude', onclick: write }),
+      make('button', { type: 'button', textContent: ai.kind === 'claude' ? 'Write a full answer with Claude' : 'Write a full answer', onclick: write }),
     );
 
   $('found').hidden = $('result').hidden = false;
@@ -181,13 +197,15 @@ function scale(margin = LOW) {
   );
 }
 
-/** Only offered by the local server, which holds the API key. */
+/** Only offered by the server on your own computer, which reaches the local model or Claude. */
 async function write({ target }) {
   target.disabled = true;
-  target.textContent = 'Writing';
+  target.textContent = ai.kind === 'local' ? 'Writing on this computer, which can take some minutes' : 'Writing';
   const mine = turn;
   const out = make('div', { className: 'written' });
   try {
+    await meet();
+    if (ai.problem) throw new Error(ai.problem);
     const reply = await fetch('api/write', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
@@ -207,7 +225,11 @@ async function write({ target }) {
         );
       }
     }
-    if (!data.parts.some((p) => p.cites.length))
+    if (data.dropped)
+      out.append(
+        make('p', { textContent: `Sentences left out because their quote or figures were not in the document: ${data.dropped}.` }),
+      );
+    if (data.found !== false && !data.parts.some((p) => p.cites.length))
       out.append(make('p', { textContent: 'This text cites no source, so do not rely on it.' }));
   } catch (error) {
     out.textContent = error.message || 'The server could not be reached.';
@@ -353,10 +375,7 @@ $('file').onchange = async ({ target }) => {
 };
 $('sample').onclick = () => open(SAMPLE.name, SAMPLE.pages, SAMPLE.questions);
 
-if (canWrite) {
-  $('privacy').textContent =
-    'Your document stays on this device, unless you ask Claude for a full answer. That sends the question and five passages to Anthropic.';
-}
+if (canWrite) await meet();
 showAccuracy();
 showSearch();
 open(SAMPLE.name, SAMPLE.pages, SAMPLE.questions);

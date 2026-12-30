@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import http from 'node:http';
 import { fileURLToPath } from 'node:url';
 import Anthropic from '@anthropic-ai/sdk';
+import { chooser, describe } from './local.js';
 import { UserError, explain, writeAnswer } from './writer.js';
 
 const ROOT = new URL('../', import.meta.url);
@@ -42,7 +43,9 @@ function check({ question, passages } = {}) {
   if (!good) throw new UserError('Ask a question about an open document first.');
 }
 
+/** `client` is a Claude client, a local model, or a function that chooses one for each request. */
 export function createServer(client) {
+  const choose = typeof client === 'function' ? client : async () => client;
   return http.createServer(async (req, res) => {
     const send = (code, data) => res.writeHead(code, { 'content-type': 'application/json' }).end(JSON.stringify(data));
     res.setHeader('x-content-type-options', 'nosniff');
@@ -60,8 +63,9 @@ export function createServer(client) {
         check(body);
         const stop = new AbortController();
         res.on('close', () => stop.abort());
-        return send(200, await writeAnswer(client, body.question.trim(), body.passages, stop.signal));
+        return send(200, await writeAnswer(await choose(), body.question.trim(), body.passages, stop.signal));
       }
+      if (req.method === 'GET' && path === '/api/ai') return send(200, await describe(await choose()));
       if (req.method === 'GET' && ALLOWED.test(path)) {
         let file = await fs.readFile(new URL('.' + path, ROOT));
         if (path === '/index.html') file = String(file).replace('<html lang="en">', '<html lang="en" data-writer="on">');
@@ -79,5 +83,5 @@ export function createServer(client) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const port = process.env.PORT || 3000;
-  createServer(new Anthropic()).listen(port, '127.0.0.1', () => console.log(`Open http://localhost:${port}`));
+  createServer(chooser(new Anthropic())).listen(port, '127.0.0.1', () => console.log(`Open http://localhost:${port}`));
 }

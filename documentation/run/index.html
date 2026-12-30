@@ -38,18 +38,46 @@
 <p>To run it yourself without written answers:</p>
 <pre><code class="language-bash">npx serve .
 </code></pre>
-<p>To add written answers from Claude, you need <a href="https://nodejs.org">Node.js 20 or newer</a> and paid access to the Claude API:</p>
+<h3 id="written-answers">Written answers</h3>
+<p>The free way writes full answers with a language model on your own computer. It needs no account and no payment. Install <a href="https://nodejs.org">Node.js 20 or newer</a> and <a href="https://ollama.com">Ollama</a>, then:</p>
+<pre><code class="language-bash">ollama pull ministral-3:3b
+npm install --omit=dev
+npm start
+</code></pre>
+<p>Then open <a href="http://localhost:3000">http://localhost:3000</a>. The page says which AI answers.</p>
+<p><a href="https://ollama.com/library/ministral-3:3b">Ministral 3 3B</a> is a 3.0 GB download under the Apache 2.0 licence and needs Ollama 0.13.1 or newer. It was chosen as small enough for a laptop with 8 GB of memory, but that has not been tried. Small models are weaker than Claude. How good this one is here has not been measured.</p>
+<h3 id="with-claude-which-is-paid">With Claude, which is paid</h3>
+<p>You need access to the Claude API.</p>
 <pre><code class="language-bash">npm install --omit=dev
 ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
 npm start
 </code></pre>
-<p>Then open <a href="http://localhost:3000">http://localhost:3000</a>.</p>
+<p>Once a key or sign-in is found, Claude answers and your account is billed. Start the app with <code>AI=local</code> to keep to the free model.</p>
 <h3 id="results">Results</h3>
 <p>Measured on 600 questions from the SQuAD 2.0 development set. Half have no answer in the text. Every question had to search all 1,204 passages, not only the right article.</p>
 <div class="scroll"><table><thead><tr><th>Measure</th><th>Result</th><th>Likely range (95%)</th></tr></thead><tbody><tr><td>Right, when it chose to answer</td><td>83% (177 of 214)</td><td>77% to 87%</td></tr><tr><td>Answered correctly, when an answer existed</td><td>59% (177 of 300)</td><td>53% to 64%</td></tr><tr><td>Refused, when no answer existed</td><td>91% (272 of 300)</td><td>87% to 93%</td></tr></tbody></table></div>
 <p>An answer counts as right when at least half its words match an accepted answer (word F1 of 0.5 or more). 54% of the answerable questions got an exact match.</p>
 <div class="scroll"><table><thead><tr><th>Finding the right passage</th><th>First</th><th>In first 5</th></tr></thead><tbody><tr><td>Keywords only</td><td>77%</td><td>93%</td></tr><tr><td>Meaning only</td><td>56%</td><td>82%</td></tr><tr><td>Both merged</td><td>72%</td><td>94%</td></tr><tr><td>Merged, then re-ranked</td><td><strong>85%</strong></td><td><strong>97%</strong></td></tr></tbody></table></div>
 <p>The strictness and the number of passages allowed to answer were chosen on 300 other questions, from different articles.</p>
+
+<h2 id="settings">Settings</h2>
+<p>For the local server only.</p>
+<div class="scroll"><table><thead><tr><th>Variable</th><th>Meaning</th><th>Default</th></tr></thead><tbody><tr><td><code>AI</code></td><td><code>local</code> or <code>claude</code>. Without it, the local model answers when Claude has no key or sign-in and Ollama is running</td><td>none</td></tr><tr><td><code>LOCAL_MODEL</code></td><td>Local model to use, by its name in the <a href="https://ollama.com/library">Ollama library</a></td><td><code>ministral-3:3b</code></td></tr><tr><td><code>LOCAL_CONTEXT</code></td><td>How much text the local model can hold, in tokens (parts of words). More needs more memory</td><td><code>8192</code></td></tr><tr><td><code>ANTHROPIC_API_KEY</code></td><td>Your API key, if you do not use <code>ant auth login</code></td><td>none</td></tr><tr><td><code>MODEL</code></td><td>Claude model to use</td><td><code>claude-opus-5-6</code></td></tr><tr><td><code>PORT</code></td><td>Port to listen on</td><td><code>3000</code></td></tr></tbody></table></div>
+<p>In Bash, write a setting before the command: <code>AI=local npm start</code>. In PowerShell, use <code>$env:AI = &#39;local&#39;; npm start</code>.</p>
+
+<h2 id="the-local-model">The local model</h2>
+<p><code>server/local.js</code> talks to <a href="https://docs.ollama.com/api">Ollama</a> at <code>http://127.0.0.1:11434</code>, on the same computer. Your question and passages are sent nowhere else.</p>
+<ul>
+<li>Ollama is given the form that the reply must have. The program checks each reply against that form again, asks once more when it does not fit, and then gives up with a message</li>
+<li>A reply that was cut off, or that stopped before its last line, is not shown as complete</li>
+<li>Text that is too long is refused, not shortened without a word. An older Ollama may not know this setting</li>
+<li>Models that run on Ollama&#39;s own servers are refused, because your text would leave the computer</li>
+<li>Stopping or closing the page ends the request to Ollama</li>
+</ul>
+<p>These paths were tested only against <code>standin/ollama.js</code>, a small stand-in that holds no model. The app has not yet been run with a real Ollama, and the quality of the replies has not been measured.</p>
+
+<h2 id="requests">Requests</h2>
+<div class="scroll"><table><thead><tr><th>Address</th><th>Send</th><th>Get back</th></tr></thead><tbody><tr><td><code>GET /api/ai</code></td><td>nothing</td><td><code>kind</code> (<code>local</code> or <code>claude</code>), <code>model</code>, and <code>problem</code> when something is missing</td></tr><tr><td><code>POST /api/write</code></td><td><code>question</code> and up to ten <code>passages</code></td><td><code>parts</code> with their citations. The local model also gives <code>found</code> and <code>dropped</code></td></tr></tbody></table></div>
 
 <p class="next"><a href="../overview/">Back: Overview</a><a href="../method/">Next: Method</a></p>
 </article>

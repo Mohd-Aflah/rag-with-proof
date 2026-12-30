@@ -35,7 +35,7 @@
 <h1>Privacy and limits</h1>
 <p class="lead">What leaves your device, and what the tool cannot do.</p>
 <h2 id="privacy">Privacy</h2>
-<p>The page downloads its models from Hugging Face and its libraries from jsDelivr. Your document and questions are processed in the browser. Only the written answers, which the live demo does not offer, send text elsewhere.</p>
+<p>The page downloads its models from Hugging Face and its libraries from jsDelivr. Your document and questions are processed in the browser. Only written answers from Claude, which the live demo does not offer, send text elsewhere. The free local model answers on your computer.</p>
 
 <h2 id="limits">Limits</h2>
 <ul>
@@ -44,7 +44,9 @@
 <li>It can misread a rule. Asked who approves purchases over ₹2,00,000 in the sample, it quotes the department heads, who approve up to that amount. The right answer is the finance director</li>
 <li>The reading model was trained on SQuAD questions from other articles, so your own documents may score lower than this test</li>
 <li>English only. PDFs up to 25 MB and 150 pages, and scans need text recognition first</li>
-<li>Written answers from Claude have not been measured, or tried with a real API key. They send the question and five passages to Anthropic&#39;s API</li>
+<li>Written answers have not been measured. They were tried only with stand-ins, not with a real local model or a real API key</li>
+<li>Small local models are weaker than Claude, need a few GB of memory and can take minutes for one answer</li>
+<li>Written answers from Claude send the question and five passages to Anthropic&#39;s API</li>
 <li>The default Claude model, Claude Opus 5.6, needs 30-day data retention on the API account</li>
 <li>The local server is for one person on one computer. It has no login</li>
 </ul>
@@ -55,6 +57,7 @@
 <li>Embeddings: <a href="https://huggingface.co/Xenova/all-MiniLM-L6-v2">all-MiniLM-L6-v2</a>, Apache 2.0</li>
 <li>Re-ranker: <a href="https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2">ms-marco-MiniLM-L-6-v2</a>, Apache 2.0</li>
 <li>Reader: <a href="https://huggingface.co/deepset/tinyroberta-squad2">tinyroberta-squad2</a> by deepset, CC BY 4.0</li>
+<li>Free local model: <a href="https://github.com/ollama/ollama">Ollama</a>, MIT Licence, with <a href="https://ollama.com/library/ministral-3:3b">Ministral 3 3B</a> by Mistral AI, Apache 2.0. Neither is included here</li>
 <li>Test data: <a href="https://rajpurkar.github.io/SQuAD-explorer/">SQuAD 2.0</a>, Rajpurkar et al. 2018, CC BY-SA 4.0. Only scores are stored here, not its text</li>
 <li><a href="https://github.com/huggingface/transformers.js">Transformers.js</a> and <a href="https://github.com/mozilla/pdf.js">PDF.js</a>, Apache 2.0, and the <a href="https://github.com/anthropics/anthropic-sdk-typescript">Anthropic SDK</a>, MIT</li>
 <li>The sample handbook and its company are invented</li>

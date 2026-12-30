@@ -42,7 +42,7 @@
 <p>The measurement uses SQuAD&#39;s own paragraphs as passages. The page cuts your document into its own passages, so the setting is a good starting point and not a guarantee.</p>
 
 <h2 id="checked-citations">Checked citations</h2>
-<p>The local server sends Claude the five passages as separate documents with citations on. A citation is kept only if its words really appear in the passage it names. A checked citation shows that the words exist, not that they support the claim.</p>
+<p>Claude gets the five passages as separate documents with citations on. The local model gets them numbered, and must name a passage and copy its words for each sentence. A citation is kept only if its words really appear in the passage it names. A sentence of the local model is left out, and counted on the page, when its quote is not in the passage or when it holds a figure that the quote does not. A checked citation shows that the words exist, not that they support the claim.</p>
 
 <p class="next"><a href="../run/">Back: Run it</a><a href="../code/">Next: Code and tests</a></p>
 </article>
