@@ -1,0 +1,350 @@
+{
+  "about": "Thresholds and ranges are worked out from the recorded rows. The written answers are made up by a program, no model wrote them.",
+  "thresholds": [
+    {
+      "threshold": "always answers",
+      "right_when_answering": {
+        "hits": 239,
+        "total": 600,
+        "share": 0.398,
+        "range": [
+          0.36,
+          0.438
+        ]
+      },
+      "right_of_answerable": {
+        "hits": 239,
+        "total": 300,
+        "share": 0.797,
+        "range": [
+          0.748,
+          0.838
+        ]
+      },
+      "refused_when_impossible": {
+        "hits": 0,
+        "total": 300,
+        "share": 0,
+        "range": [
+          0,
+          0.013
+        ]
+      }
+    },
+    {
+      "threshold": 0,
+      "right_when_answering": {
+        "hits": 214,
+        "total": 289,
+        "share": 0.74,
+        "range": [
+          0.687,
+          0.788
+        ]
+      },
+      "right_of_answerable": {
+        "hits": 214,
+        "total": 300,
+        "share": 0.713,
+        "range": [
+          0.66,
+          0.762
+        ]
+      },
+      "refused_when_impossible": {
+        "hits": 249,
+        "total": 300,
+        "share": 0.83,
+        "range": [
+          0.783,
+          0.868
+        ]
+      }
+    },
+    {
+      "threshold": 2.5,
+      "right_when_answering": {
+        "hits": 208,
+        "total": 272,
+        "share": 0.765,
+        "range": [
+          0.711,
+          0.811
+        ]
+      },
+      "right_of_answerable": {
+        "hits": 208,
+        "total": 300,
+        "share": 0.693,
+        "range": [
+          0.639,
+          0.743
+        ]
+      },
+      "refused_when_impossible": {
+        "hits": 254,
+        "total": 300,
+        "share": 0.847,
+        "range": [
+          0.802,
+          0.883
+        ]
+      }
+    },
+    {
+      "threshold": 5,
+      "right_when_answering": {
+        "hits": 196,
+        "total": 246,
+        "share": 0.797,
+        "range": [
+          0.742,
+          0.842
+        ]
+      },
+      "right_of_answerable": {
+        "hits": 196,
+        "total": 300,
+        "share": 0.653,
+        "range": [
+          0.598,
+          0.705
+        ]
+      },
+      "refused_when_impossible": {
+        "hits": 264,
+        "total": 300,
+        "share": 0.88,
+        "range": [
+          0.838,
+          0.912
+        ]
+      }
+    },
+    {
+      "threshold": 7.75,
+      "right_when_answering": {
+        "hits": 177,
+        "total": 214,
+        "share": 0.827,
+        "range": [
+          0.771,
+          0.872
+        ]
+      },
+      "right_of_answerable": {
+        "hits": 177,
+        "total": 300,
+        "share": 0.59,
+        "range": [
+          0.534,
+          0.644
+        ]
+      },
+      "refused_when_impossible": {
+        "hits": 272,
+        "total": 300,
+        "share": 0.907,
+        "range": [
+          0.868,
+          0.935
+        ]
+      }
+    },
+    {
+      "threshold": 10,
+      "right_when_answering": {
+        "hits": 157,
+        "total": 183,
+        "share": 0.858,
+        "range": [
+          0.8,
+          0.901
+        ]
+      },
+      "right_of_answerable": {
+        "hits": 157,
+        "total": 300,
+        "share": 0.523,
+        "range": [
+          0.467,
+          0.579
+        ]
+      },
+      "refused_when_impossible": {
+        "hits": 280,
+        "total": 300,
+        "share": 0.933,
+        "range": [
+          0.899,
+          0.956
+        ]
+      }
+    },
+    {
+      "threshold": 12.5,
+      "right_when_answering": {
+        "hits": 106,
+        "total": 118,
+        "share": 0.898,
+        "range": [
+          0.831,
+          0.941
+        ]
+      },
+      "right_of_answerable": {
+        "hits": 106,
+        "total": 300,
+        "share": 0.353,
+        "range": [
+          0.301,
+          0.409
+        ]
+      },
+      "refused_when_impossible": {
+        "hits": 291,
+        "total": 300,
+        "share": 0.97,
+        "range": [
+          0.944,
+          0.984
+        ]
+      }
+    }
+  ],
+  "search": {
+    "keyword": {
+      "first": {
+        "hits": 462,
+        "total": 600,
+        "share": 0.77,
+        "range": [
+          0.735,
+          0.802
+        ]
+      },
+      "first_five": {
+        "hits": 557,
+        "total": 600,
+        "share": 0.928,
+        "range": [
+          0.905,
+          0.946
+        ]
+      }
+    },
+    "meaning": {
+      "first": {
+        "hits": 334,
+        "total": 600,
+        "share": 0.557,
+        "range": [
+          0.517,
+          0.596
+        ]
+      },
+      "first_five": {
+        "hits": 494,
+        "total": 600,
+        "share": 0.823,
+        "range": [
+          0.791,
+          0.852
+        ]
+      }
+    },
+    "both": {
+      "first": {
+        "hits": 434,
+        "total": 600,
+        "share": 0.723,
+        "range": [
+          0.686,
+          0.758
+        ]
+      },
+      "first_five": {
+        "hits": 564,
+        "total": 600,
+        "share": 0.94,
+        "range": [
+          0.918,
+          0.956
+        ]
+      }
+    },
+    "ranked": {
+      "first": {
+        "hits": 509,
+        "total": 600,
+        "share": 0.848,
+        "range": [
+          0.817,
+          0.875
+        ]
+      },
+      "first_five": {
+        "hits": 583,
+        "total": 600,
+        "share": 0.972,
+        "range": [
+          0.955,
+          0.982
+        ]
+      }
+    }
+  },
+  "passages": 10,
+  "written": {
+    "nothing changed": {
+      "sentences": 52,
+      "left_out": 0,
+      "shown": 52
+    },
+    "figure changed in the sentence": {
+      "sentences": 24,
+      "left_out": 24,
+      "shown": 0
+    },
+    "figure changed in the quote and the sentence": {
+      "sentences": 24,
+      "left_out": 24,
+      "shown": 0
+    },
+    "one word of the quote changed": {
+      "sentences": 52,
+      "left_out": 52,
+      "shown": 0
+    },
+    "passage number that does not exist": {
+      "sentences": 52,
+      "left_out": 52,
+      "shown": 0
+    },
+    "number of a passage on another page": {
+      "sentences": 52,
+      "left_out": 52,
+      "shown": 0
+    },
+    "no quote": {
+      "sentences": 52,
+      "left_out": 52,
+      "shown": 0
+    },
+    "true quote, but in capital letters": {
+      "sentences": 52,
+      "left_out": 52,
+      "shown": 0
+    },
+    "meaning turned round, true quote": {
+      "sentences": 52,
+      "left_out": 0,
+      "shown": 52
+    },
+    "sentence about something else, true quote": {
+      "sentences": 52,
+      "left_out": 0,
+      "shown": 52
+    }
+  }
+}

@@ -4,7 +4,7 @@ Ask a document a question and get the exact words that answer it, marked on the 
 
 ![An answer, marked in the document](docs/pictures/answer.png)
 
-**Live:** https://rag.aflah.xyz/ · **Documentation:** https://rag.aflah.xyz/documentation/
+**Live:** https://rag.aflah.xyz/ · **Documentation:** https://rag.aflah.xyz/documentation/ · **Paper:** [docs/PAPER.md](docs/PAPER.md)
 
 | What a stricter setting costs, from 600 questions | Four search methods compared, dark theme | Documentation in the site |
 |---|---|---|
@@ -121,6 +121,7 @@ The search, merging, scoring and refusal code is written from scratch in `src/ra
 | [Method](https://rag.aflah.xyz/documentation/method/) | How the evidence score works and how the settings were chosen without looking at the test questions. |
 | [Code and tests](https://rag.aflah.xyz/documentation/code/) | Where everything is, how to test it and how to repeat the measurement. |
 | [Privacy and limits](https://rag.aflah.xyz/documentation/limits/) | What leaves your device, and what the tool cannot do. |
+| [Research paper](https://rag.aflah.xyz/documentation/paper/) | Question, method, data, results, failures and references. |
 
 The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) by `node site/build.mjs`, and the tests fail when they are out of date.
 

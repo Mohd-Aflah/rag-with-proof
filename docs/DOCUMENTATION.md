@@ -12,12 +12,14 @@
 | `src/score.js` | Marks answers by the SQuAD rules |
 | `src/app.js` | The page |
 | `site/` | Menu, address and chapters of the site, and `build.mjs`, which writes the documentation pages |
+| `docs/PAPER.md` | The research paper: question, method, data, results, limits and references |
 | `server/server.js` | Optional local server for written answers |
 | `server/writer.js` | Asks for a written answer and checks its quotes |
 | `server/local.js` | Talks to the local model, checks its replies, and chooses between it and Claude |
 | `standin/` | A stand-in for Ollama, used by the tests |
 | `test/` | Tests |
 | `eval/` | The measurement and its results |
+| `research/` | Other limits for refusal from the recorded scores, and planted mistakes for the quote check (`check.mjs`), with results |
 
 ## Settings
 
