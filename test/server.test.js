@@ -90,6 +90,13 @@ test('bad requests and other websites are turned away', async () => {
   assert.equal((await post({ question: 'x', passages }, { origin: 'https://example.com' })).status, 403);
 });
 
+test('the documentation and its font are served', async () => {
+  assert.match(await (await fetch(base + '/documentation/limits/')).text(), /<h1>Privacy and limits<\/h1>/);
+  const font = await fetch(base + '/kit/public-sans.woff2');
+  assert.equal(font.headers.get('content-type'), 'font/woff2');
+  assert.equal(new TextDecoder().decode((await font.arrayBuffer()).slice(0, 4)), 'wOF2');
+});
+
 test('only the page and its files are served', async () => {
   assert.match(await (await fetch(base)).text(), /data-writer="on"/);
   for (const path of ['/package.json', '/server/writer.js', '/src/..%2fpackage.json', '/.git/config'])

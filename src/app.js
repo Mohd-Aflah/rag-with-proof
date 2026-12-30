@@ -53,7 +53,7 @@ worker.onmessage = ({ data }) => {
 
 const status = (text) => ($('status').textContent = text);
 function busy(on) {
-  $('ask').disabled = on;
+  $('go').disabled = on;
   for (const b of $('examples').children) b.disabled = on;
 }
 
@@ -65,7 +65,7 @@ function open(name, text, questions = []) {
   $('name').textContent = name;
   $('answer').replaceChildren();
   $('evidence').replaceChildren();
-  $('found').hidden = true;
+  $('found').hidden = $('result').hidden = true;
   $('examples').replaceChildren(
     ...questions.map((q) => make('button', { type: 'button', textContent: q, onclick: () => ask(q) })),
   );
@@ -134,7 +134,7 @@ function showAnswer() {
       make('button', { type: 'button', textContent: 'Write a full answer with Claude', onclick: write }),
     );
 
-  $('found').hidden = false;
+  $('found').hidden = $('result').hidden = false;
   $('evidence').replaceChildren(
     ...evidence.map((e) => {
       const places = [
@@ -233,7 +233,72 @@ function showAccuracy() {
     line('Answered correctly, when an answer existed', s.rightOfAnswerable, span),
     line('Refused, when no answer existed', s.refusedWhenImpossible, span),
   );
-  $('needed').textContent = threshold.toFixed(1);
+  $('needed').textContent = threshold.toFixed(2);
+  drawChart(s);
+}
+
+const steps = Array.from({ length: 121 }, (_, i) => LOW + i / 4);
+const curve = steps.map((t) => summarise(rows, t));
+
+/** The three shares at every strictness, with a line at the chosen one. */
+function drawChart(now) {
+  const svg = $('chart');
+  const { width, height } = svg.getBoundingClientRect();
+  if (!width) return; // the view is hidden
+  const wide = width > 640;
+  const right = wide ? 268 : 12;
+  const [x0, x1, y0, y1] = [44, width - right, height - 44, 14];
+  const x = (t) => x0 + ((t - LOW) / (HIGH - LOW)) * (x1 - x0);
+  const y = (share) => y0 + share * (y1 - y0);
+  const tag = (name, props, text = '') => {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', name);
+    for (const [key, value] of Object.entries(props)) node.setAttribute(key, value);
+    node.textContent = text;
+    return node;
+  };
+  const lines = [
+    ['Right, when it answered', 'rightWhenAnswering', 'one'],
+    ['Refused, when no answer existed', 'refusedWhenImpossible', 'two'],
+    ['Answered correctly, when one existed', 'rightOfAnswerable', 'three'],
+  ];
+  const nodes = [];
+  for (const share of [0, 0.25, 0.5, 0.75, 1])
+    nodes.push(
+      tag('line', { class: 'grid', x1: x0, x2: x1, y1: y(share), y2: y(share) }),
+      tag('text', { x: x0 - 8, y: y(share) + 4, 'text-anchor': 'end' }, percent(share)),
+    );
+  for (const t of [-15, -10, -5, 0, 5, 10, 15])
+    nodes.push(tag('text', { x: x(t), y: y0 + 20, 'text-anchor': 'middle' }, String(t)));
+  nodes.push(tag('text', { x: x0, y: height - 4 }, 'Evidence needed before it answers'));
+  nodes.push(tag('line', { class: 'now', x1: x(threshold), x2: x(threshold), y1: y0, y2: y1 }));
+  // Names stand at the ends of their lines, pushed apart when the ends are close.
+  let last = -99;
+  const ends = lines
+    .map(([name, key, kind]) => ({ name, kind, at: y(curve.at(-1)[key].share) }))
+    .sort((a, b) => a.at - b.at)
+    .map((end) => ({ ...end, at: (last = Math.max(end.at, last + 20)) }));
+  for (const [, key, kind] of lines) {
+    const points = steps.map((t, i) => (curve[i][key].total ? `${x(t).toFixed(1)} ${y(curve[i][key].share).toFixed(1)}` : ''));
+    nodes.push(tag('path', { class: kind, d: `M${points.filter(Boolean).join('L')}` }));
+    nodes.push(tag('circle', { cx: x(threshold), cy: y(now[key].share), r: 4.5 }));
+  }
+  if (wide) for (const end of ends) nodes.push(tag('text', { class: 'name', x: x1 + 10, y: end.at + 4 }, end.name));
+  svg.replaceChildren(...nodes);
+  $('legend').replaceChildren(
+    ...lines.map(([name, , kind]) => {
+      const key = tag('svg', { width: 28, height: 10, class: 'key' });
+      key.append(tag('path', { class: kind, d: 'M1 5H27' }));
+      return make('li', {}, key, name);
+    }),
+  );
+  $('legend').hidden = wide;
+}
+addEventListener('resize', () => showAccuracy());
+
+function bar(share) {
+  const line = make('i');
+  line.style.width = `${share * 65}%`;
+  return make('td', {}, line, percent(share));
 }
 
 function showSearch() {
@@ -243,7 +308,7 @@ function showSearch() {
     both: 'Both merged',
     ranked: 'Merged, then re-ranked',
   };
-  $('search').replaceChildren(
+  $('methods').replaceChildren(
     ...Object.entries(names).map(([key, name]) => {
       const { first, firstFive } = results.search[key];
       const total = results.questions.test;
@@ -251,8 +316,8 @@ function showSearch() {
         'tr',
         {},
         make('th', { scope: 'row', textContent: name }),
-        make('td', { textContent: percent(first / total) }),
-        make('td', { textContent: percent(firstFive / total) }),
+        bar(first / total),
+        bar(firstFive / total),
       );
     }),
   );

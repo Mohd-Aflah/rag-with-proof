@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" style="--h:250">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Method | RAG with Proof</title>
+<meta name="description" content="How the evidence score works and how the settings were chosen without looking at the test questions.">
+<meta name="author" content="Mohammed Aflah">
+<link rel="canonical" href="https://rag.aflah.xyz/documentation/method/">
+<meta property="og:title" content="Method | RAG with Proof"><meta property="og:description" content="How the evidence score works and how the settings were chosen without looking at the test questions."><meta property="og:image" content="https://rag.aflah.xyz/kit/preview.png">
+<link rel="icon" href="../../kit/icon.svg">
+<link rel="stylesheet" href="../../kit/kit.css">
+<script src="../../kit/kit.js"></script>
+</head>
+<body class="frame">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="topbar"><a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> RAG with Proof</a><button class="btn" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button></div>
+<div class="side" id="menu">
+  <a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> RAG with Proof</a>
+  <nav aria-label="Main">
+    <div><p>Work</p><a href="../../" data-for="ask"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg> Ask a document</a></div>
+    <div><p>Proof</p><a href="../../#accuracy" data-for="accuracy"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0v94.37L90.73,98a8,8,0,0,1,10.07-.38l58.81,44.11L218.73,90a8,8,0,1,1,10.54,12l-64,56a8,8,0,0,1-10.07.38L96.39,114.29,40,163.63V200H224A8,8,0,0,1,232,208Z"/></svg> Accuracy</a><a href="../../#search" data-for="search"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M213.66,181.66l-32,32a8,8,0,0,1-11.32-11.32L188.69,184H48a8,8,0,0,1,0-16H188.69l-18.35-18.34a8,8,0,0,1,11.32-11.32l32,32A8,8,0,0,1,213.66,181.66Zm-139.32-64a8,8,0,0,0,11.32-11.32L67.31,88H208a8,8,0,0,0,0-16H67.31L85.66,53.66A8,8,0,0,0,74.34,42.34l-32,32a8,8,0,0,0,0,11.32Z"/></svg> Search methods</a></div>
+    <div><p>Read</p><a href="../../documentation/" aria-current="page"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg> Documentation</a><a href="https://github.com/Mohd-Aflah/rag-with-proof"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg> Code on GitHub</a></div>
+  </nav>
+  <footer>
+    <button class="btn small" type="button" data-theme-switch>Dark theme</button>
+    <span>Three small models run in your browser. Your document stays on this device.</span>
+    <span>© 2026 <a href="https://aflah.xyz">Mohammed Aflah</a><br><a href="mailto:support@aflah.xyz">support@aflah.xyz</a></span>
+  </footer>
+</div>
+<main id="main" tabindex="-1">
+<div class="docs">
+<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/">Run it</a><a href="../method/" aria-current="page">Method</a><a href="../code/">Code and tests</a><a href="../limits/">Privacy and limits</a></aside>
+<article class="prose">
+<h1>Method</h1>
+<p class="lead">How the evidence score works and how the settings were chosen without looking at the test questions.</p>
+<h2 id="evidence-score">Evidence score</h2>
+<p>The reading model gives every word a score for starting and for ending the answer, and one score for &quot;no answer&quot;. The evidence is the best quote&#39;s score minus the &quot;no answer&quot; score. It is a raw model score, not a probability.</p>
+
+<h2 id="choosing-the-settings">Choosing the settings</h2>
+<p>The 35 test articles are split in two. On 300 questions from one half, every threshold from -15 to 15 was tried with 1, 3 and 5 competing passages. The winner had the best average of right answers and right refusals: one passage and a threshold of 7.75. The results come from 600 questions in the other half.</p>
+<p>The measurement uses SQuAD&#39;s own paragraphs as passages. The page cuts your document into its own passages, so the setting is a good starting point and not a guarantee.</p>
+
+<h2 id="checked-citations">Checked citations</h2>
+<p>The local server sends Claude the five passages as separate documents with citations on. A citation is kept only if its words really appear in the passage it names. A checked citation shows that the words exist, not that they support the claim.</p>
+
+<p class="next"><a href="../run/">Back: Run it</a><a href="../code/">Next: Code and tests</a></p>
+</article>
+</div>
+</main>
+</body>
+</html>

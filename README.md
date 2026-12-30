@@ -2,9 +2,13 @@
 
 Ask a document a question and get the exact words that answer it, marked on the page they came from. When the evidence is weak, it says so instead of guessing. How often it is right is measured on a public test and shown on the page.
 
-![RAG with Proof screenshot](docs/screenshot.png)
+![An answer, marked in the document](docs/pictures/answer.png)
 
-**Live demo:** https://rag.aflah.xyz/
+**Live:** https://rag.aflah.xyz/ · **Documentation:** https://rag.aflah.xyz/documentation/
+
+| What a stricter setting costs, from 600 questions | Four search methods compared, dark theme | Documentation in the site |
+|---|---|---|
+| ![What a stricter setting costs, from 600 questions](docs/pictures/accuracy.png) | ![Four search methods compared, dark theme](docs/pictures/search-dark.png) | ![Documentation in the site](docs/pictures/documentation.png) |
 
 ## Features
 
@@ -69,6 +73,8 @@ To repeat the accuracy measurement, save [dev-v2.0.json](https://rajpurkar.githu
 
 ## How it works
 
+![Architecture of RAG with Proof](docs/architecture.svg)
+
 1. **Split.** Pages are cut between sentences into overlapping passages of about 60 words.
 2. **Search.** BM25 finds matching words and a small embedding model finds similar meaning. The two lists are merged by rank.
 3. **Re-rank.** A cross-encoder reads the question beside each of the 20 best passages.
@@ -76,8 +82,6 @@ To repeat the accuracy measurement, save [dev-v2.0.json](https://rajpurkar.githu
 5. **Decide.** Below the threshold, it refuses.
 
 The search, merging, scoring and refusal code is written from scratch in `src/rag.js`.
-
-More detail is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 
 ## Limits
 
@@ -90,8 +94,21 @@ More detail is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 - The default Claude model, Claude Opus 5.6, needs 30-day data retention on the API account
 - The local server is for one person on one computer. It has no login
 
+## Documentation
+
+| Page | What it answers |
+|---|---|
+| [Overview](https://rag.aflah.xyz/documentation/overview/) | What it does, and the five steps from a question to a marked quote. |
+| [Run it](https://rag.aflah.xyz/documentation/run/) | Use it in the browser, or on your own computer with written answers. The measured results are here too. |
+| [Method](https://rag.aflah.xyz/documentation/method/) | How the evidence score works and how the settings were chosen without looking at the test questions. |
+| [Code and tests](https://rag.aflah.xyz/documentation/code/) | Where everything is, how to test it and how to repeat the measurement. |
+| [Privacy and limits](https://rag.aflah.xyz/documentation/limits/) | What leaves your device, and what the tool cannot do. |
+
+The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) by `node site/build.mjs`, and the tests fail when they are out of date.
+
 ## Credits
 
+- Typeface [Public Sans](https://github.com/uswds/public-sans), SIL Open Font Licence, and icons from [Phosphor](https://phosphoricons.com), MIT
 - Embeddings: [all-MiniLM-L6-v2](https://huggingface.co/Xenova/all-MiniLM-L6-v2), Apache 2.0
 - Re-ranker: [ms-marco-MiniLM-L-6-v2](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2), Apache 2.0
 - Reader: [tinyroberta-squad2](https://huggingface.co/deepset/tinyroberta-squad2) by deepset, CC BY 4.0

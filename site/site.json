@@ -1,0 +1,22 @@
+{
+  "name": "RAG with Proof",
+  "description": "Ask a document a question and get the exact quote that answers it, or a refusal when the evidence is weak. Accuracy measured on 600 public questions.",
+  "url": "https://rag.aflah.xyz/",
+  "repo": "https://github.com/Mohd-Aflah/rag-with-proof",
+  "hue": 250,
+  "note": "Three small models run in your browser. Your document stays on this device.",
+  "packages": ".",
+  "out": ".",
+  "index": "index.html",
+  "nav": [
+    { "name": "Work", "items": [{ "label": "Ask a document", "icon": "search", "view": "ask" }] },
+    { "name": "Proof", "items": [{ "label": "Accuracy", "icon": "line", "view": "accuracy" }, { "label": "Search methods", "icon": "compare", "view": "search" }] }
+  ],
+  "docs": [
+    { "slug": "overview", "title": "Overview", "lead": "What it does, and the five steps from a question to a marked quote.", "parts": [["README.md", null], ["README.md", "Features"], ["README.md", "How it works"]] },
+    { "slug": "run", "title": "Run it", "lead": "Use it in the browser, or on your own computer with written answers. The measured results are here too.", "parts": [["README.md", "Run it"]] },
+    { "slug": "method", "title": "Method", "lead": "How the evidence score works and how the settings were chosen without looking at the test questions.", "parts": [["docs/DOCUMENTATION.md", "Evidence score"], ["docs/DOCUMENTATION.md", "Choosing the settings"], ["docs/DOCUMENTATION.md", "Checked citations"]] },
+    { "slug": "code", "title": "Code and tests", "lead": "Where everything is, how to test it and how to repeat the measurement.", "parts": [["docs/DOCUMENTATION.md", "Files"], ["README.md", "Test it"]] },
+    { "slug": "limits", "title": "Privacy and limits", "lead": "What leaves your device, and what the tool cannot do.", "parts": [["docs/DOCUMENTATION.md", "Privacy"], ["README.md", "Limits"], ["README.md", "Credits"], ["README.md", "Licence and copyright"]] }
+  ]
+}

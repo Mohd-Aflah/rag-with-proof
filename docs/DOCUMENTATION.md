@@ -11,6 +11,7 @@
 | `src/reader.js` | Reads PDF and text files |
 | `src/score.js` | Marks answers by the SQuAD rules |
 | `src/app.js` | The page |
+| `site/` | Menu, address and chapters of the site, and `build.mjs`, which writes the documentation pages |
 | `server/` | Optional local server for written answers |
 | `eval/` | The measurement and its results |
 

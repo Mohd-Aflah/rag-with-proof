@@ -4,12 +4,20 @@
   "type": "module",
   "license": "MIT",
   "author": "Mohammed Aflah <support@aflah.xyz>",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node server/server.js",
     "test": "node --test",
-    "measure": "node eval/run.js && node eval/report.js"
+    "measure": "node eval/run.js && node eval/report.js",
+    "site": "node site/build.mjs"
   },
-  "dependencies": { "@anthropic-ai/sdk": "^1.25.0" },
-  "devDependencies": { "@huggingface/transformers": "4.4.0" }
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
+  },
+  "devDependencies": {
+    "@huggingface/transformers": "4.4.0",
+    "marked": "^18.4.5"
+  }
 }

@@ -6,8 +6,16 @@ import Anthropic from '@anthropic-ai/sdk';
 import { UserError, explain, writeAnswer } from './writer.js';
 
 const ROOT = new URL('../', import.meta.url);
-const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json' };
-const ALLOWED = /^\/(index\.html|src\/[\w-]+\.(js|css)|eval\/results\.json)$/;
+const TYPES = {
+  html: 'text/html; charset=utf-8',
+  js: 'text/javascript; charset=utf-8',
+  css: 'text/css; charset=utf-8',
+  json: 'application/json',
+  svg: 'image/svg+xml',
+  png: 'image/png',
+  woff2: 'font/woff2',
+};
+const ALLOWED = /^\/(index\.html|src\/[\w-]+\.(js|css)|eval\/results\.json|kit\/[\w-]+\.(css|js|svg|png|woff2)|documentation\/([\w-]+\/)?([\w-]+\.(html|svg|png)))$/;
 
 async function readBody(req, limit = 200_000) {
   const parts = [];
@@ -46,7 +54,7 @@ export function createServer(client) {
       if (req.method === 'POST' && origin && new URL(origin).host !== host)
         return send(403, { error: 'That request came from another site.' });
 
-      const path = new URL(req.url, 'http://localhost').pathname.replace(/^\/$/, '/index.html');
+      const path = new URL(req.url, 'http://localhost').pathname.replace(/\/$/, '/index.html');
       if (req.method === 'POST' && path === '/api/write') {
         const body = await readBody(req);
         check(body);
@@ -55,9 +63,9 @@ export function createServer(client) {
         return send(200, await writeAnswer(client, body.question.trim(), body.passages, stop.signal));
       }
       if (req.method === 'GET' && ALLOWED.test(path)) {
-        let file = await fs.readFile(new URL('.' + path, ROOT), 'utf8');
-        if (path === '/index.html') file = file.replace('<html lang="en">', '<html lang="en" data-writer="on">');
-        return res.writeHead(200, { 'content-type': `${TYPES[path.split('.').at(-1)]}; charset=utf-8` }).end(file);
+        let file = await fs.readFile(new URL('.' + path, ROOT));
+        if (path === '/index.html') file = String(file).replace('<html lang="en">', '<html lang="en" data-writer="on">');
+        return res.writeHead(200, { 'content-type': TYPES[path.split('.').at(-1)] }).end(file);
       }
       send(404, { error: 'Not found.' });
     } catch (error) {
