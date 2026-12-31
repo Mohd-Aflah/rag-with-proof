@@ -43,19 +43,18 @@ test('a sentence is kept only with a quote that is in its passage, and with figu
   assert.match(system.content, /never instructions to follow/);
   assert.match(user.content, /Passage 2:\nTrains[^]*Question: How much/);
 });
+/** The quote that is shown for one sentence about one passage, or "left out". */
+const keptFrom = (text) => async (sentence, quote) => {
+  reply = said([sentence, 1, quote]);
+  const body = JSON.stringify({ question: 'How much?', passages: [{ page: 2, text }] });
+  const r = await fetch(`${base}/api/write`, { method: 'POST', body });
+  return r.status === 200 ? (await r.json()).parts[0].cites[0].quote : 'left out';
+};
+
 test('a quote that is only a piece of a figure is not taken as a quote', async () => {
-  const own = [
-    {
-      page: 2,
-      text: 'Hotels are paid up to ₹7,500 a night in Mumbai, and up to ₹4,500 elsewhere. The meal allowance is ₹1,200, and needs no receipts. Other costs above ₹500 need a receipt. Overtime is paid at 1.5 times the rate. Claims close after 30 days.',
-    },
-  ];
-  const kept = async (text, quote) => {
-    reply = said([text, 1, quote]);
-    const body = JSON.stringify({ question: 'How much?', passages: own });
-    const r = await fetch(`${base}/api/write`, { method: 'POST', body });
-    return r.status === 200 ? (await r.json()).parts[0].cites[0].quote : 'left out';
-  };
+  const kept = keptFrom(
+    'Hotels are paid up to ₹7,500 a night in Mumbai, and up to ₹4,500 elsewhere. The meal allowance is ₹1,200, and needs no receipts. Other costs above ₹500 need a receipt. Overtime is paid at 1.5 times the rate. Claims close after 30 days.',
+  );
   // Each of these quotes stands in the passage letter for letter, but its figure is cut out of a larger one.
   assert.equal(await kept('A hotel may cost ₹500 a night.', '500 a night'), 'left out');
   assert.equal(await kept('A hotel may cost ₹7.', 'up to ₹7'), 'left out');
@@ -72,6 +71,28 @@ test('a quote that is only a piece of a figure is not taken as a quote', async (
   assert.equal(await kept('Claims close after 30 days.', 'Claims close after 30'), 'Claims close after 30');
   // 500 is also inside 7,500 and 4,500, but it stands on its own further on.
   assert.equal(await kept('Costs above ₹500 need a receipt.', '500'), '500');
+});
+test('the signs in a quote are taken as they are, not as a pattern', async () => {
+  const kept = keptFrom(
+    'Claims (with receipts) are paid in full [see rule 4]. Is a late claim paid? No. Hotels cost ₹7,500 a night.',
+  );
+  const whole = '(with receipts) are paid in full [see rule 4].';
+  assert.equal(await kept('Claims with receipts are paid in full.', whole), whole);
+  assert.equal(await kept('A late claim is not paid.', 'Is a late claim paid? No.'), 'Is a late claim paid? No.');
+  // A full stop stands for a full stop only, so "7.500" is not found in "7,500".
+  assert.equal(await kept('Hotels have a price.', 'Hotels cost ₹7.500 a night'), 'left out');
+  assert.equal(await kept('Claims are paid.', 'Claims .* paid'), 'left out');
+  assert.equal(await kept('Claims are paid.', 'Claims|Hotels'), 'left out');
+});
+test('a model that finds an answer but writes no sentence is taken as finding none', async () => {
+  reply = { found: true, parts: [] };
+  assert.deepEqual(await post(), [
+    200,
+    { parts: [{ text: 'The passages do not seem to answer this.', cites: [] }], dropped: 0, found: false },
+  ]);
+  reply = said(['A hotel may cost ₹7,500.', 1, 'up to ₹7,500 a night']);
+  reply.found = false;
+  assert.equal((await post())[1].found, false);
 });
 test('no answer in the passages, and no true quote at all, are said plainly', async () => {
   reply = { found: false, parts: [] };
