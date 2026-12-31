@@ -86,6 +86,12 @@ test('text files are cut at blank lines', () => {
   assert.ok(pages.length > 1 && pages.every((p) => p.split(/\s+/).length <= 400));
 });
 
+test('a blank line at the end of a text file adds no empty page', () => {
+  const part = 'word '.repeat(450).trim();
+  assert.deepEqual(toPages(`${part}\n\n`), [part]);
+  assert.deepEqual(toPages(`${part}\n\n${part}\n \n`), [part, part]);
+});
+
 test('a question returns passages with their pages and quotes', async () => {
   const models = {
     vectors: async (texts) => texts.map(() => [1, 0]),

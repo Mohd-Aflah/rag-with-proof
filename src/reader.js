@@ -50,6 +50,7 @@ async function readPdf(data) {
 export function toPages(text) {
   const pages = [''];
   for (const block of text.split(/\n\s*\n/)) {
+    if (!block.trim()) continue; // a blank line at the end of the file would start an empty page
     if (pages.at(-1) && (pages.at(-1) + block).split(/\s+/).length > 400) pages.push('');
     pages[pages.length - 1] += block + '\n\n';
   }
