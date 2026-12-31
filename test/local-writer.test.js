@@ -43,6 +43,36 @@ test('a sentence is kept only with a quote that is in its passage, and with figu
   assert.match(system.content, /never instructions to follow/);
   assert.match(user.content, /Passage 2:\nTrains[^]*Question: How much/);
 });
+test('a quote that is only a piece of a figure is not taken as a quote', async () => {
+  const own = [
+    {
+      page: 2,
+      text: 'Hotels are paid up to ₹7,500 a night in Mumbai, and up to ₹4,500 elsewhere. The meal allowance is ₹1,200, and needs no receipts. Other costs above ₹500 need a receipt. Overtime is paid at 1.5 times the rate. Claims close after 30 days.',
+    },
+  ];
+  const kept = async (text, quote) => {
+    reply = said([text, 1, quote]);
+    const body = JSON.stringify({ question: 'How much?', passages: own });
+    const r = await fetch(`${base}/api/write`, { method: 'POST', body });
+    return r.status === 200 ? (await r.json()).parts[0].cites[0].quote : 'left out';
+  };
+  // Each of these quotes stands in the passage letter for letter, but its figure is cut out of a larger one.
+  assert.equal(await kept('A hotel may cost ₹500 a night.', '500 a night'), 'left out');
+  assert.equal(await kept('A hotel may cost ₹7.', 'up to ₹7'), 'left out');
+  assert.equal(await kept('Elsewhere a hotel may cost ₹4.', 'up to ₹4'), 'left out');
+  assert.equal(await kept('Overtime is paid at 5 times the rate.', '5 times the rate'), 'left out');
+  assert.equal(await kept('Overtime is paid at 1 times the rate.', 'Overtime is paid at 1'), 'left out');
+  assert.equal(await kept('Claims close after 3 days.', 'Claims close after 3'), 'left out');
+  // Whole figures are kept: without the sign before them, and before a comma or a full stop.
+  assert.equal(await kept('A hotel may cost ₹7,500 a night.', '7,500 a night'), '7,500 a night');
+  assert.equal(await kept('A hotel may cost ₹7,500.', 'up to ₹7,500'), 'up to ₹7,500');
+  assert.equal(await kept('Elsewhere it is ₹4,500.', '₹4,500 elsewhere.'), '₹4,500 elsewhere.');
+  assert.equal(await kept('Meals are ₹1,200.', 'allowance is ₹1,200'), 'allowance is ₹1,200');
+  assert.equal(await kept('Overtime is paid at 1.5 times.', 'paid at 1.5'), 'paid at 1.5');
+  assert.equal(await kept('Claims close after 30 days.', 'Claims close after 30'), 'Claims close after 30');
+  // 500 is also inside 7,500 and 4,500, but it stands on its own further on.
+  assert.equal(await kept('Costs above ₹500 need a receipt.', '500'), '500');
+});
 test('no answer in the passages, and no true quote at all, are said plainly', async () => {
   reply = { found: false, parts: [] };
   const [, data] = await post();

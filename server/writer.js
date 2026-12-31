@@ -33,12 +33,21 @@ const LOCAL_REPLY = {
 };
 const figures = (text) => (text.match(/\d[\d,]*(?:\.\d+)?/g) ?? []).map((n) => n.replace(/,/g, ''));
 
+/** True when a quote cut at this place would hold only a piece of a figure: "500 a night" out of "7,500 a night". */
+function cutsFigure(text, at) {
+  for (const { index, 0: figure } of text.matchAll(/\d+(?:,\d+)*(?:\.\d+)?/g))
+    if (index < at && at < index + figure.length) return true;
+  return false;
+}
+
 /** The words of the passage that a quote stands for. Only spaces and line breaks may differ. */
 function printed(quote, passage) {
   const words = quote.trim().split(/\s+/).filter(Boolean);
   if (!words.length || !passage) return null;
   const pattern = words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+');
-  return passage.text.match(new RegExp(pattern))?.[0] ?? null;
+  for (const { index, 0: found } of passage.text.matchAll(new RegExp(pattern, 'g')))
+    if (!cutsFigure(passage.text, index) && !cutsFigure(passage.text, index + found.length)) return found;
+  return null;
 }
 
 /** Leaves out each sentence whose quote is not in its passage, or whose figures are not in its quote. */
