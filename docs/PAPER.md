@@ -124,7 +124,7 @@ The same holds for written answers. The check makes sure that a quote exists and
 - The page cuts documents in its own way, while the measurement used ready paragraphs.
 - The tool cannot add up figures, compare pages or answer with yes or no.
 - The number of test questions is moderate, and the ranges are several points wide.
-- The parts for written answers have been run only against stand-ins, with 38 automatic tests in the whole project.
+- The parts for written answers have been run only against stand-ins, with 60 automatic tests in the whole project.
 
 ## Ethics and safe use
 
